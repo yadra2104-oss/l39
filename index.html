@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Електричний струм у розчинах і розплавах електролітів · Фізика · 1 курс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;800&family=STIX+Two+Text:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#061a21; --bg1:#0a2731; --bg2:#0d3340;
+  --ink:#e8f5f7; --mut:#9ec3cb;
+  --copper:#e09a5f; --copper2:#c47a35; --copperD:#8a5526;
+  --cyan:#57c7dd; --cath:#6fe0b2; --anod:#ff9d7a; --gold:#ffd98a;
+  --paper:#eef5f2; --paper2:#e2eeea;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Golos Text',system-ui,sans-serif;
+  background:var(--bg0); color:var(--ink);
+  font-size:16.5px; line-height:1.65;
+  overflow-x:hidden;
+}
+::selection{background:var(--copper2);color:#fff}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(120,200,220,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,200,220,.05) 1px,transparent 1px);
+  background-size:46px 46px;
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(700px 500px at 8% -5%, rgba(87,199,221,.10), transparent 60%),
+    radial-gradient(800px 600px at 100% 100%, rgba(196,122,53,.12), transparent 55%);
+}
+.amb{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.amb i{position:absolute;bottom:-50px;border-radius:50%;
+  border:1.5px solid rgba(130,215,235,.30);
+  background:radial-gradient(circle at 35% 30%,rgba(190,240,250,.16),transparent 60%);
+  animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh)}}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- progress + header ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--copper),var(--cyan))}
+header{position:sticky;top:0;z-index:50;
+  background:rgba(6,26,33,.88);backdrop-filter:blur(9px);
+  border-bottom:1px solid rgba(120,205,225,.14)}
+.hwrap{max-width:1200px;margin:auto;padding:.7rem 22px;display:flex;align-items:center;gap:1.2rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:'Unbounded';font-weight:600;font-size:.92rem;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(160deg,var(--copper),var(--copperD));color:#241205;font-size:1rem}
+nav{margin-left:auto;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--mut);text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.04em;
+  padding:.45rem .7rem;border-radius:8px;white-space:nowrap;transition:.2s;position:relative}
+nav a:hover{color:var(--ink);background:rgba(87,199,221,.1)}
+nav a.act{color:var(--copper)}
+nav a.act::after{content:'';position:absolute;left:.7rem;right:.7rem;bottom:.15rem;height:2px;background:var(--copper);border-radius:2px}
+
+/* ---------- shared ---------- */
+.wrap{max-width:1200px;margin:auto;padding:0 22px}
+.sec{padding:96px 0;position:relative;
+  --card:#0f3742; --card-b:rgba(120,205,225,.16); --tx:#e8f5f7; --mutx:#9ec3cb; --acc:#e09a5f;
+  background:var(--bg1)}
+.sec.alt{background:var(--bg2)}
+.sec.light{background:linear-gradient(180deg,var(--paper),var(--paper2));color:#0e333d;
+  --card:#ffffff; --card-b:#c8dcd6; --tx:#0e333d; --mutx:#48707a; --acc:#b06a2c}
+.sec .wm{position:absolute;top:26px;right:-10px;font-family:'Unbounded';font-weight:800;
+  font-size:clamp(4rem,15vw,11rem);opacity:.045;pointer-events:none;user-select:none;white-space:nowrap}
+.sec.light .wm{opacity:.06;color:#0e333d}
+section{scroll-margin-top:80px}
+.sec-head{display:flex;align-items:flex-end;gap:1.4rem;margin-bottom:2.6rem}
+.sec-num{font-family:'Unbounded';font-weight:800;font-size:clamp(3rem,6vw,4.6rem);line-height:.9;
+  color:rgba(224,154,95,.22)}
+.sec.light .sec-num{color:rgba(176,106,44,.20)}
+.sec-kicker{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:.35rem}
+h2{font-family:'Unbounded';font-weight:600;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2}
+h3{font-family:'Unbounded';font-weight:600;font-size:1.05rem;line-height:1.35}
+.lead{color:var(--mutx);max-width:62ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:start}
+.panel{background:var(--card);border:1px solid var(--card-b);border-radius:14px;
+  box-shadow:0 14px 40px rgba(2,14,18,.25)}
+.sec.light .panel{box-shadow:0 10px 30px rgba(14,51,61,.10)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.btn{font:600 .92rem 'Golos Text';padding:.68rem 1.3rem;border-radius:10px;border:1px solid transparent;
+  background:linear-gradient(180deg,var(--copper),var(--copper2));color:#241205;cursor:pointer;
+  transition:.2s;box-shadow:0 4px 16px rgba(196,122,53,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(196,122,53,.5)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor;box-shadow:none}
+.btn.ghost:hover{background:rgba(127,127,127,.12)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.chip{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--card-b);background:transparent;
+  color:var(--tx);cursor:pointer;font:600 .85rem 'Golos Text';transition:.2s}
+.chip:hover{border-color:var(--acc);transform:translateY(-2px)}
+.chip.on{background:linear-gradient(180deg,var(--copper),var(--copper2));color:#241205;border-color:var(--copper)}
+sup,sub{font-size:.68em}
+.formula{font-family:'STIX Two Text',Georgia,serif;font-style:italic}
+
+/* ---------- hero ---------- */
+.hero{padding:70px 0 90px;background:
+  radial-gradient(900px 500px at 78% 10%, rgba(87,199,221,.10), transparent 60%), var(--bg0)}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:3rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.tagchip{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:.38rem .8rem;border-radius:999px;border:1px solid rgba(120,205,225,.3);color:var(--cyan)}
+.tagchip.cu{border-color:rgba(224,154,95,.45);color:var(--copper)}
+h1{font-family:'Unbounded';font-weight:800;font-size:clamp(1.9rem,4.2vw,3.3rem);line-height:1.14;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--copper)}
+.hero-sub{font-family:'Unbounded';font-weight:600;font-size:clamp(.95rem,1.6vw,1.15rem);
+  margin:1.1rem 0 1.2rem;padding-left:1rem;border-left:4px solid var(--cyan);color:var(--cyan)}
+.hero p.lead{margin-bottom:1.6rem}
+.teacher{display:inline-flex;align-items:center;gap:.85rem;padding:.7rem 1.1rem .7rem .7rem;
+  border-radius:12px;background:rgba(15,55,66,.8);border:1px solid rgba(120,205,225,.2);margin-bottom:1.8rem}
+.t-ava{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(160deg,var(--copper),var(--copperD));color:#241205;
+  font-family:'Unbounded';font-weight:800;font-size:.95rem}
+.teacher strong{display:block;font-size:.95rem}
+.teacher em{font-style:normal;font-size:.78rem;color:var(--mut)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid rgba(120,205,225,.16);padding-top:1.2rem}
+.hero-stats>div{padding:.2rem 1.6rem .2rem 0;margin-right:1.6rem;border-right:1px solid rgba(120,205,225,.16)}
+.hero-stats>div:last-child{border:none}
+.hero-stats b{display:block;font-family:'Unbounded';font-weight:600;font-size:1.05rem;color:var(--gold)}
+.hero-stats span{font-size:.75rem;color:var(--mut)}
+.cell-panel{padding:1rem 1rem 1.2rem}
+.cell-top{display:flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:.2rem .4rem .8rem}
+.dot{width:8px;height:8px;border-radius:50%}
+.cell-cv{width:100%;height:450px;display:block;border-radius:10px;
+  background:linear-gradient(180deg,#0a2833,#0c3140)}
+.cell-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;margin-top:1rem;padding:0 .2rem}
+.cell-ctrl label{font-size:.8rem;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:.7rem;flex:1;min-width:220px}
+.cell-ctrl output{font-family:'Unbounded';font-weight:600;color:var(--gold);min-width:64px;text-align:right;font-size:.95rem}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,var(--copper2),#3ba7bd);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#f6ddba;border:3px solid var(--copper2);box-shadow:0 2px 8px rgba(0,0,0,.45);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f6ddba;border:3px solid var(--copper2)}
+.readouts{display:flex;gap:.7rem;margin-top:.9rem;flex-wrap:wrap}
+.ro{flex:1;min-width:100px;background:rgba(6,26,33,.7);border:1px solid rgba(120,205,225,.18);
+  border-radius:10px;padding:.55rem .8rem}
+.ro b{display:block;font-family:'Unbounded';font-weight:600;font-size:1.05rem;color:var(--cyan)}
+.ro.cu b{color:var(--copper)}
+.ro span{font-size:.7rem;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.8rem;padding:0 .3rem;font-size:.75rem;color:var(--mut)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:.35rem;vertical-align:-1px}
+
+/* ---------- s1 dissociation ---------- */
+.deflist{margin-top:1.4rem;display:grid;gap:.8rem}
+.def{display:flex;gap:1rem;padding:1rem 1.2rem;border-radius:12px;background:var(--card);
+  border:1px solid var(--card-b);border-left:5px solid var(--acc);transition:.25s}
+.def:hover{transform:translateX(6px)}
+.def b{font-family:'Unbounded';font-weight:600;font-size:.92rem;display:block;margin-bottom:.15rem}
+.def p{font-size:.9rem;color:var(--mutx)}
+.eqline{margin-top:1.3rem;padding:1rem 1.3rem;border-radius:12px;background:var(--card);border:1px dashed var(--card-b);
+  font-family:'STIX Two Text',serif;font-style:italic;font-size:1.25rem;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+.diss-cv{width:100%;height:320px;display:block;border-radius:10px;
+  background:linear-gradient(180deg,#d8edf1,#a5d2dc)}
+.diss-cap{font-size:.85rem;color:var(--mutx);padding:.8rem .3rem 0;min-height:2.6em}
+.demo-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1rem .8rem;flex-wrap:wrap}
+.demo-head h3{font-size:.95rem}
+.demo-btns{display:flex;gap:.6rem}
+
+/* ---------- s2 field ---------- */
+.field-demo{display:flex;gap:.9rem;align-items:stretch;padding:1.4rem 1.2rem}
+.plate{width:46px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Unbounded';font-weight:800;font-size:1.5rem;gap:.4rem}
+.plate span{font-family:'Golos Text';font-weight:600;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;writing-mode:vertical-rl;opacity:.85}
+.plate.neg{background:linear-gradient(180deg,#2c8f6d,#1d6b50);color:#eafff5;box-shadow:0 0 22px rgba(111,224,178,.35)}
+.plate.pos{background:linear-gradient(180deg,#d06a45,#a34426);color:#ffece2;box-shadow:0 0 22px rgba(255,157,122,.35)}
+.lane{position:relative;flex:1;height:210px;border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,#12404f,#0d3340);border:1px solid rgba(120,205,225,.15)}
+.ionp{position:absolute;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:.85rem;top:var(--y)}
+.ionp.cat{left:100%;background:linear-gradient(160deg,#f4c084,#cf8036);color:#3a1d04;
+  animation:moveL var(--t) linear infinite;animation-delay:var(--d)}
+.ionp.an{left:-32px;background:linear-gradient(160deg,#9fe3f2,#4aa9c4);color:#06303d;
+  animation:moveR var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes moveL{to{left:-32px}}
+@keyframes moveR{to{left:100%}}
+table.cmp{width:100%;border-collapse:collapse;margin-top:1.6rem;font-size:.92rem}
+.cmp th,.cmp td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--card-b)}
+.cmp th{font-family:'Unbounded';font-weight:600;font-size:.8rem;letter-spacing:.06em;color:var(--acc)}
+.cmp td:first-child{font-weight:600;color:var(--mutx);width:34%}
+.cmp tbody tr{transition:.2s}
+.cmp tbody tr:hover{background:rgba(127,160,170,.08)}
+.callout{margin-top:1.6rem;padding:1rem 1.3rem;border-radius:12px;border:1px solid var(--card-b);
+  background:var(--card);font-size:.92rem;color:var(--mutx)}
+.callout b{color:var(--tx)}
+
+/* ---------- s3 electrolysis ---------- */
+.subst{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
+.elgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:stretch}
+.mcell{position:relative;height:300px;border:2.5px solid #9db8bf;border-top:none;border-radius:0 0 30px 30px;
+  overflow:hidden;background:linear-gradient(180deg,#f6fbfc,#e8f2f4)}
+.mliq{position:absolute;left:0;right:0;bottom:0;height:70%;transition:background 1s}
+.mcell.hot .mliq{animation:hotglow 2.2s ease-in-out infinite}
+@keyframes hotglow{50%{filter:brightness(1.18)}}
+.mel{position:absolute;top:44px;bottom:26px;width:15px;background:linear-gradient(180deg,#5c6d74,#3c4a50);
+  border-radius:3px;z-index:2}
+.mel::before{content:'';position:absolute;top:-30px;left:50%;width:2.5px;height:30px;background:#7d97a0}
+.mcat{left:21%}.man{right:21%}
+.mel.plating::after{content:'';position:absolute;top:32%;bottom:0;width:7px;background:var(--plateCol,#e09a5f);
+  border-radius:2px}
+.mcat.plating::after{right:-7px}.man.plating::after{left:-7px}
+.mel i{position:absolute;bottom:6%;width:8px;height:8px;border-radius:50%;background:var(--bc,#fff);
+  opacity:0;animation:mbub 2.3s ease-in infinite}
+.mel i:nth-child(1){left:-6px;animation-delay:0s}
+.mel i:nth-child(2){left:4px;animation-delay:.8s}
+.mel i:nth-child(3){left:12px;animation-delay:1.5s}
+.mel.plating i{display:none}
+@keyframes mbub{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.95}
+  100%{transform:translateY(-165px) scale(1.15);opacity:0}}
+.mtag{position:absolute;top:10px;z-index:3;font-size:.72rem;font-weight:700;padding:.3rem .7rem;
+  border-radius:999px;background:#0e333d;color:#e8f5f7;box-shadow:0 3px 10px rgba(0,0,0,.25);transition:.4s}
+.mtag.left{left:8%}.mtag.right{right:8%}
+.mterm{position:absolute;top:2px;font-family:'Unbounded';font-weight:800;font-size:1rem;z-index:3}
+.mterm.left{left:calc(21% + 2px);color:#1d6b50}.mterm.right{right:calc(21% + 2px);color:#a34426}
+.halfcards{display:grid;gap:1rem}
+.half{padding:1.1rem 1.3rem;border-radius:12px;background:var(--card);border:1px solid var(--card-b);transition:.25s}
+.half:hover{transform:translateY(-3px)}
+.half.cat{border-left:5px solid #2c8f6d}
+.half.an{border-left:5px solid #d06a45}
+.half .ht{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mutx)}
+.half .hp{font-family:'Unbounded';font-weight:600;font-size:1.05rem;margin:.25rem 0 .4rem}
+.half .heq{font-family:'STIX Two Text',serif;font-style:italic;font-size:1.3rem;color:var(--acc)}
+.half p.hd{font-size:.86rem;color:var(--mutx);margin-top:.4rem}
+.elnote{margin-top:1rem;padding:.9rem 1.2rem;border-radius:12px;background:rgba(224,154,95,.12);
+  border:1px dashed var(--acc);font-size:.9rem}
+.apptags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.apptags span{font-size:.8rem;font-weight:600;padding:.4rem .9rem;border-radius:999px;
+  border:1px solid var(--card-b);color:var(--mutx);transition:.2s}
+.apptags span:hover{border-color:var(--acc);color:var(--tx);transform:translateY(-2px)}
+
+/* ---------- s4 faraday ---------- */
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:2rem 0}
+.fbox{background:var(--card);border:1px solid var(--card-b);border-left:6px solid var(--acc);
+  border-radius:14px;padding:1.5rem 1.7rem;transition:.25s}
+.fbox:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(2,14,18,.35)}
+.fbox .fl{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem}
+.fbox .f{font-family:'STIX Two Text',serif;font-style:italic;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.5rem}
+.fbox p{font-size:.88rem;color:var(--mutx)}
+.fbox.unified{grid-column:1/-1;border-left-color:var(--cyan);text-align:center}
+.fbox.unified .f{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--cyan)}
+.lab{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;margin-top:2.4rem}
+.lab-ctrl{padding:1.5rem}
+.lab-ctrl h3{margin-bottom:1rem}
+.srow{margin:1.2rem 0}
+.srow label{display:flex;justify-content:space-between;align-items:baseline;font-size:.85rem;font-weight:600;
+  color:var(--mutx);margin-bottom:.55rem}
+.srow output{font-family:'Unbounded';font-weight:600;font-size:1.15rem;color:var(--gold)}
+.lab-res{padding:1.6rem}
+.mass-big{font-family:'Unbounded';font-weight:800;font-size:clamp(2.2rem,4.5vw,3.2rem);color:var(--copper);line-height:1.1}
+.mass-sub{font-size:.85rem;color:var(--mutx);margin:.3rem 0 1.2rem}
+.resline{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px dashed var(--card-b);font-size:.9rem}
+.resline .formula{font-size:1.05rem}
+.resline b{font-family:'Unbounded';font-weight:600;font-size:.92rem;color:var(--cyan);white-space:nowrap}
+.dep{margin-top:1.3rem}
+.dep .dl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mutx);margin-bottom:.4rem;
+  text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.depbar{height:16px;border-radius:8px;background:rgba(6,26,33,.8);border:1px solid var(--card-b);overflow:hidden}
+.depbar i{display:block;height:100%;width:0;border-radius:8px;transition:width .45s ease;
+  background:linear-gradient(90deg,var(--copperD),var(--copper) 60%,#f4c084);
+  box-shadow:0 0 14px rgba(224,154,95,.55)}
+
+/* ---------- s5 medicine ---------- */
+.med{display:grid;gap:.9rem;margin-top:1.6rem}
+.med-row{display:flex;gap:1.4rem;align-items:flex-start;padding:1.2rem 1.4rem;border-radius:14px;
+  background:var(--card);border:1px solid var(--card-b);border-left:6px solid transparent;transition:.25s}
+.med-row:hover{transform:translateX(8px);border-left-color:var(--acc);box-shadow:0 12px 28px rgba(14,51,61,.12)}
+.med-n{font-family:'Unbounded';font-weight:800;font-size:1.6rem;color:rgba(176,106,44,.35);line-height:1;min-width:52px}
+.med-row h3{margin-bottom:.3rem}
+.med-row p{font-size:.92rem;color:var(--mutx)}
+.med-tag{margin-left:auto;align-self:center;font-size:.72rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:999px;
+  padding:.35rem .8rem;white-space:nowrap}
+
+/* ---------- s6 terms ---------- */
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem}
+.tcard{perspective:900px;background:none;border:none;cursor:pointer;height:180px;padding:0;text-align:left;color:inherit;font:inherit}
+.tin{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.tcard.flipped .tin{transform:rotateY(180deg)}
+.tface{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:1.1rem 1.2rem;
+  display:flex;flex-direction:column;justify-content:space-between}
+.tfront{background:var(--card);border:1.5px solid var(--card-b)}
+.tfront b{font-family:'Unbounded';font-weight:600;font-size:1rem}
+.tfront span{font-size:.72rem;color:var(--mutx);letter-spacing:.1em;text-transform:uppercase}
+.tfront::after{content:'↻';position:absolute;top:.8rem;right:1rem;color:var(--acc);font-size:1.1rem;transition:.3s}
+.tcard:hover .tfront::after{transform:rotate(180deg)}
+.tback{background:linear-gradient(160deg,var(--copper),var(--copper2));color:#241205;
+  transform:rotateY(180deg);font-size:.86rem;font-weight:500;line-height:1.5;justify-content:center}
+
+/* ---------- s7 quiz ---------- */
+.q-card{max-width:760px;margin:1.6rem auto 0;padding:2rem;border-radius:16px;background:var(--card);
+  border:1px solid var(--card-b);box-shadow:0 18px 50px rgba(2,14,18,.3)}
+.q-top{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--mutx)}
+.q-bar{height:6px;border-radius:3px;background:rgba(127,160,170,.2);margin:.8rem 0 1.4rem;overflow:hidden}
+.q-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--copper2),var(--copper));transition:width .4s}
+.q-text{font-family:'Unbounded';font-weight:600;font-size:1.15rem;margin-bottom:1.3rem}
+.q-opts{display:grid;gap:.6rem}
+.q-opt{display:flex;align-items:center;gap:.9rem;text-align:left;padding:.85rem 1rem;border-radius:11px;
+  border:1.5px solid var(--card-b);background:transparent;color:var(--tx);cursor:pointer;
+  font:500 .95rem 'Golos Text';transition:.2s}
+.q-opt b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;flex:none;
+  background:rgba(127,160,170,.15);font-family:'Unbounded';font-size:.8rem}
+.q-opt:hover:not(:disabled){border-color:var(--cyan);transform:translateX(5px)}
+.q-opt.correct{border-color:#2c8f6d;background:rgba(44,143,109,.16)}
+.q-opt.correct b{background:#2c8f6d;color:#fff}
+.q-opt.wrong{border-color:#c04a35;background:rgba(192,74,53,.14)}
+.q-opt.wrong b{background:#c04a35;color:#fff}
+.q-why{margin-top:1.1rem;padding:.9rem 1.1rem;border-radius:11px;background:rgba(87,199,221,.1);
+  border:1px solid rgba(87,199,221,.3);font-size:.9rem}
+.q-nav{margin-top:1.2rem;display:flex;justify-content:flex-end}
+.q-end{text-align:center;padding:1rem 0}
+.q-ring{width:130px;height:130px;border-radius:50%;margin:0 auto 1.4rem;display:grid;place-items:center;
+  background:conic-gradient(var(--copper) calc(var(--p)*1%),rgba(127,160,170,.2) 0)}
+.q-ring span{width:100px;height:100px;border-radius:50%;background:var(--card);display:grid;place-items:center;
+  font-family:'Unbounded';font-weight:800;font-size:1.5rem;color:var(--copper)}
+.q-end h3{font-size:1.05rem;max-width:44ch;margin:0 auto 1.4rem;line-height:1.5}
+
+/* ---------- footer ---------- */
+footer{background:#04141a;border-top:1px solid rgba(120,205,225,.14);padding:56px 0 40px}
+.foot{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:2rem;align-items:start}
+.foot-logo{font-family:'Unbounded';font-weight:600;font-size:1rem;display:block;margin-bottom:.5rem}
+.foot p{font-size:.85rem;color:var(--mut)}
+.foot-t{padding:1.2rem 1.4rem;border-radius:14px;background:rgba(15,55,66,.6);
+  border:1px solid rgba(224,154,95,.3);font-size:.85rem;color:var(--mut)}
+.foot-t strong{display:block;font-family:'Unbounded';font-weight:600;font-size:1rem;color:var(--copper);margin-top:.3rem}
+.yr{font-family:'Unbounded';color:var(--cyan);margin-top:.6rem;font-size:.9rem}
+
+@media (max-width:1000px){
+  .hero-grid,.grid2,.elgrid,.lab{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr}
+  .laws{grid-template-columns:1fr}
+  .cell-cv{height:400px}
+}
+@media (max-width:620px){
+  .sec{padding:70px 0}
+  .cell-cv{height:340px}
+  .tgrid{grid-template-columns:1fr}
+  .med-tag{display:none}
+  .med-row{flex-wrap:wrap}
+  .hero-stats>div{border:none;padding-right:.8rem;margin-right:.4rem}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="amb" id="amb" aria-hidden="true"></div>
+<div class="progress" id="prog" aria-hidden="true"></div>
+
+<header>
+  <div class="hwrap">
+    <a class="logo" href="#top"><b>⚡</b> Фізика · 1 курс</a>
+    <nav id="nav">
+      <a href="#s1">Електроліти</a>
+      <a href="#s2">Струм у рідинах</a>
+      <a href="#s3">Електроліз</a>
+      <a href="#s4">Закони Фарадея</a>
+      <a href="#s5">Медицина</a>
+      <a href="#s6">Терміни</a>
+      <a href="#s7">Тест</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="chips">
+        <span class="tagchip">Медичний коледж</span>
+        <span class="tagchip">1 курс</span>
+        <span class="tagchip cu">Фізика і астрономія</span>
+      </div>
+      <h1>Електричний струм <em>у розчинах і розплавах</em> електролітів</h1>
+      <p class="hero-sub">Електроліз та його закони</p>
+      <p class="lead">Чому розчин солі проводить струм, а цукор — ні? Що відбувається на електродах
+        і як за силою струму обчислити масу речовини, що виділилася? Проведемо справжній
+        віртуальний експеримент — і виведемо закони Фарадея.</p>
+      <div class="teacher">
+        <span class="t-ava">РА</span>
+        <div>
+          <strong>Анікушин Роман Сергійович</strong>
+          <em>викладач фізики і астрономії</em>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><b>96 485</b><span>Кл/моль — стала Фарадея</span></div>
+        <div><b class="formula">m = kIt</b><span>перший закон Фарадея</span></div>
+        <div><b class="formula">Cu²⁺ + 2e⁻ → Cu</b><span>відновлення на катоді</span></div>
+      </div>
+    </div>
+
+    <div class="panel cell-panel">
+      <div class="cell-top">
+        <span class="dot" style="background:#6fe0b2"></span>
+        <span class="dot" style="background:#ffd98a"></span>
+        <span class="dot" style="background:#e09a5f"></span>
+        Лабораторна установка · CuSO₄ (розчин) · електроди — графіт
+      </div>
+      <canvas class="cell-cv" id="cellCv" aria-label="Анімація електролізу розчину сульфату міді"></canvas>
+      <div class="cell-ctrl">
+        <label>Напруга
+          <input type="range" id="uSlider" min="0" max="12" step="0.5" value="6">
+          <output id="uOut">6,0 В</output>
+        </label>
+        <button class="btn ghost" id="btnPause">⏸ Пауза</button>
+        <button class="btn ghost" id="btnReset">↺ Скинути</button>
+      </div>
+      <div class="readouts">
+        <div class="ro"><b id="roU">6,0</b><span>напруга, В</span></div>
+        <div class="ro"><b id="roI">2,00</b><span>струм, А (R = 3 Ом)</span></div>
+        <div class="ro cu"><b id="roM">0 мг</b><span>маса Cu (час ×30)</span></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#6fd3e8"></i>Cu²⁺ — до катода</span>
+        <span><i style="background:#ffd98a"></i>SO₄²⁻ — до анода</span>
+        <span><i style="background:#eaf7ff;border:1px solid #9db8bf"></i>O₂ — бульбашки</span>
+        <span><i style="background:#e09a5f"></i>Cu — осад на катоді</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 01 ЕЛЕКТРОЛІТИ ======================= -->
+<section class="sec light" id="s1">
+  <span class="wm">Na⁺ Cl⁻</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <div>
+        <p class="sec-kicker">Розчини та розплави</p>
+        <h2>Електроліти та дисоціація</h2>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="reveal">
+        <p class="lead">У твердому NaCl іони міцно «замкнені» в кристалічній ґратці й не можуть
+          рухатися. Але варто солі потрапити у воду — і вона почне проводити струм. Чому?</p>
+        <div class="deflist">
+          <div class="def"><div><b>Електроліти</b>
+            <p>Речовини, розчини та розплави яких проводять електричний струм: солі, кислоти, луги. У розчині вони розпадаються на іони.</p></div></div>
+          <div class="def"><div><b>Неелектроліти</b>
+            <p>Речовини, розчини яких струму не проводять: дистильована вода, цукор, спирт, гліцерин, бензин.</p></div></div>
+          <div class="def"><div><b>Електролітична дисоціація</b>
+            <p>Розпад електроліту на катіони (+) та аніони (−) під дією полярних молекул води або високої температури в розплаві. Теорію запропонував С. Арреніус (1887).</p></div></div>
+        </div>
+        <div class="eqline reveal" style="--d:.15s">
+          <span>NaCl → Na⁺ + Cl⁻</span>
+          <span>CuSO₄ → Cu²⁺ + SO₄²⁻</span>
+          <span>NaOH → Na⁺ + OH⁻</span>
+        </div>
+        <div class="callout reveal" style="--d:.25s">💧 Молекули води — <b>диполі</b>: вони «обступають» іони,
+          послаблюють іонний зв'язок у сотні разів і відривають іони від кристала. У розплаві
+          руйнівником ґратки виступає сама температура.</div>
+      </div>
+      <div class="panel reveal" style="--d:.1s">
+        <div class="demo-head">
+          <h3>🔬 Демонстрація: розчинення солі</h3>
+          <div class="demo-btns">
+            <button class="btn" id="btnDissolve">💧 Розчинити</button>
+            <button class="btn ghost" id="btnCrystal" disabled>🔥 Випарувати</button>
+          </div>
+        </div>
+        <canvas class="diss-cv" id="dissCv" aria-label="Анімація дисоціації хлориду натрію у воді"></canvas>
+        <p class="diss-cap" id="dissCap">У кристалі іони Na⁺ і Cl⁻ закріплені в ґратці — впорядковано, без вільного руху. Така сіль струм не проводить.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 02 СТРУМ У РІДИНАХ ======================= -->
+<section class="sec alt" id="s2">
+  <span class="wm">I = U/R</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <div>
+        <p class="sec-kicker">Впорядкований рух іонів</p>
+        <h2>Електричний струм у рідинах</h2>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="reveal">
+        <p class="lead">Без електричного поля іони рухаються <b>хаотично</b> — як молекули газу.
+          Варто занурити електроди й увімкнути джерело, як катіони прямують до <b>катода (−)</b>,
+          а аніони — до <b>анода (+)</b>. Струм в електроліті — це зустрічний дрейф іонів обох знаків.</p>
+        <div class="callout">🧭 Пам'ятаймо: <b>катіони → до катода</b>, <b>аніони → до анода</b>.
+          Саме назви електродів дали імена іонам, а не навпаки.</div>
+        <table class="cmp reveal" style="--d:.15s">
+          <thead><tr><th></th><th>Метал</th><th>Електроліт</th></tr></thead>
+          <tbody>
+            <tr><td>Носії заряду</td><td>Електрони</td><td>Катіони та аніони</td></tr>
+            <tr><td>Напрям руху</td><td>Електрони — в один бік</td><td>Іони обох знаків — назустріч</td></tr>
+            <tr><td>Перенесення речовини</td><td>Немає</td><td>Є — речовина виділяється на електродах</td></tr>
+            <tr><td>Опір при нагріванні</td><td>Зростає</td><td>Зменшується</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel reveal" style="--d:.1s">
+        <div class="demo-head"><h3>⚡ Дрейф іонів в електричному полі</h3></div>
+        <div class="field-demo">
+          <div class="plate neg">−<span>катод</span></div>
+          <div class="lane">
+            <i class="ionp cat" style="--y:12%;--d:0s;--t:6.5s">+</i>
+            <i class="ionp cat" style="--y:34%;--d:1.8s;--t:7.5s">+</i>
+            <i class="ionp cat" style="--y:58%;--d:3.4s;--t:6s">+</i>
+            <i class="ionp cat" style="--y:78%;--d:5s;--t:8s">+</i>
+            <i class="ionp an" style="--y:22%;--d:.8s;--t:8.5s">−</i>
+            <i class="ionp an" style="--y:46%;--d:2.6s;--t:7s">−</i>
+            <i class="ionp an" style="--y:68%;--d:4.4s;--t:9s">−</i>
+          </div>
+          <div class="plate pos">+<span>анод</span></div>
+        </div>
+        <div class="callout" style="margin:1rem 1.2rem 1.2rem">🩺 <b>Медичний факт:</b> рідини нашого
+          організму — кров, лімфа, міжклітинний розчин — це електроліти з іонами Na⁺, K⁺, Ca²⁺, Cl⁻.
+          Тому електробезпека в медицині та дія електроприладів на тіло — питання іонного струму.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 03 ЕЛЕКТРОЛІЗ ======================= -->
+<section class="sec light" id="s3">
+  <span class="wm">e⁻</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <div>
+        <p class="sec-kicker">Окисно-відновний процес</p>
+        <h2>Електроліз: що відбувається на електродах</h2>
+      </div>
+    </div>
+    <p class="lead reveal"><b>Електроліз</b> — це проходження електричного струму через електроліт,
+      яке супроводжується виділенням речовини на електродах. На катоді відбувається
+      <b>відновлення</b>, на аноді — <b>окиснення</b>. Оберіть електроліт і спостерігайте:</p>
+
+    <div class="subst reveal" id="substRow" role="tablist">
+      <button class="chip on" data-el="cuso4">CuSO₄ · розчин</button>
+      <button class="chip" data-el="nacl">NaCl · розчин</button>
+      <button class="chip" data-el="naclmelt">NaCl · розплав</button>
+      <button class="chip" data-el="h2so4">H₂SO₄ (розб.) → вода</button>
+      <button class="chip" data-el="agno3">AgNO₃ · розчин</button>
+    </div>
+
+    <div class="elgrid">
+      <div class="panel reveal" style="padding:1.2rem">
+        <div class="mcell" id="mcell">
+          <span class="mterm left">−</span><span class="mterm right">+</span>
+          <span class="mtag left" id="mpCat">Cu — осадження</span>
+          <span class="mtag right" id="mpAn">O₂ — газ</span>
+          <div class="mliq" id="mLiq"></div>
+          <div class="mel mcat plating" id="mCat"><i></i><i></i><i></i></div>
+          <div class="mel man" id="mAn"><i></i><i></i><i></i></div>
+        </div>
+        <p class="elnote" id="elNote"></p>
+      </div>
+      <div class="halfcards reveal" style="--d:.1s">
+        <div class="half cat">
+          <p class="ht">Катод (−) · відновлення</p>
+          <p class="hp" id="hcProd"></p>
+          <p class="heq" id="hcEq"></p>
+          <p class="hd" id="hcDesc"></p>
+        </div>
+        <div class="half an">
+          <p class="ht">Анод (+) · окиснення</p>
+          <p class="hp" id="haProd"></p>
+          <p class="heq" id="haEq"></p>
+          <p class="hd" id="haDesc"></p>
+        </div>
+        <div class="callout">🧠 Мнемоніка: у парі <b>«Анод — Окиснення»</b> обидва слова починаються
+          з голосної літери. «Катод — Відновлення» — з приголосної.</div>
+        <div class="apptags">
+          <span>Рафінування міді (99,99 %)</span><span>Добування алюмінію</span>
+          <span>Гальваностегія — покриття інструментів</span><span>Добування Cl₂, NaOH, H₂</span>
+          <span>Очищення та знезараження води</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 04 ЗАКОНИ ФАРАДЕЯ ======================= -->
+<section class="sec" id="s4">
+  <span class="wm">F = 96 485</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <div>
+        <p class="sec-kicker">Кількісні закони електролізу · 1833</p>
+        <h2>Закони Фарадея</h2>
+      </div>
+    </div>
+
+    <div class="laws">
+      <div class="fbox reveal">
+        <p class="fl">Перший закон</p>
+        <p class="f">m = k · I · t = k · Q</p>
+        <p>Маса речовини, виділеної на електроді, прямо пропорційна заряду Q, що пройшов через електроліт.
+          Коефіцієнт <span class="formula">k</span> — <b>електрохімічний еквівалент</b> [кг/Кл].</p>
+      </div>
+      <div class="fbox reveal" style="--d:.1s">
+        <p class="fl">Другий закон</p>
+        <p class="f">k = M / (n · F)</p>
+        <p>Електрохімічні еквіваленти пропорційні <b>хімічним еквівалентам</b> M/n.
+          <span class="formula">F ≈ 96 485 Кл/моль</span> — стала Фарадея, заряд одного моля електронів:
+          <span class="formula">F = e · N<sub>A</sub></span>.</p>
+      </div>
+      <div class="fbox unified reveal" style="--d:.2s">
+        <p class="fl">Об'єднаний закон електролізу</p>
+        <p class="f">m = (M · I · t) / (n · F)</p>
+        <p>M — молярна маса, n — заряд іона (кількість електронів), t — час, I — сила струму.</p>
+      </div>
+    </div>
+
+    <div class="lab">
+      <div class="panel lab-ctrl reveal">
+        <h3>🧪 Віртуальна лабораторія</h3>
+        <div class="subst" id="metalRow" style="margin:.4rem 0 0">
+          <button class="chip on" data-m="cu">Cu</button>
+          <button class="chip" data-m="ag">Ag</button>
+          <button class="chip" data-m="zn">Zn</button>
+          <button class="chip" data-m="ni">Ni</button>
+          <button class="chip" data-m="al">Al</button>
+          <button class="chip" data-m="na">Na (розплав)</button>
+        </div>
+        <div class="srow">
+          <label>Сила струму I <output id="iLabOut">2,0 А</output></label>
+          <input type="range" id="iLab" min="0.2" max="10" step="0.1" value="2">
+        </div>
+        <div class="srow">
+          <label>Час електролізу t <output id="tLabOut">30 хв</output></label>
+          <input type="range" id="tLab" min="1" max="120" step="1" value="30">
+        </div>
+        <div class="callout">Обидва повзунки можна «смикати» — результат перераховується миттєво.
+          Це і є закони Фарадея в дії.</div>
+      </div>
+      <div class="panel lab-res reveal" style="--d:.1s">
+        <p class="fl" style="font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)">Маса речовини на катоді</p>
+        <p class="mass-big" id="massOut">1,184 г</p>
+        <p class="mass-sub" id="massSub">міді виділиться за цих умов</p>
+        <div class="resline"><span class="formula">Q = I · t</span><b id="resQ">3 600 Кл</b></div>
+        <div class="resline"><span class="formula">k = M / (nF)</span><b id="resK">0,329 мг/Кл</b></div>
+        <div class="resline"><span class="formula">m = M·I·t / (nF)</span><b id="resM">1,184 г</b></div>
+        <div class="resline" style="border:none"><span class="formula">N = (m/M)·N<sub>A</sub></span><b id="resN">1,12·10²² атомів</b></div>
+        <div class="dep">
+          <div class="dl"><span>Товщина осаду</span><span id="depPct">5 % максимуму</span></div>
+          <div class="depbar"><i id="depFill"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 05 МЕДИЦИНА ======================= -->
+<section class="sec light" id="s5">
+  <span class="wm">Na⁺ K⁺</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <div>
+        <p class="sec-kicker">Навіщо це майбутньому медику</p>
+        <h2>Електроліз і струм у електролітах — у медицині</h2>
+      </div>
+    </div>
+    <p class="lead reveal">Фізика електролітів — основа десятків медичних технологій:</p>
+    <div class="med">
+      <article class="med-row reveal"><span class="med-n">01</span>
+        <div><h3>Електрофорез</h3>
+        <p>Введення ліків (новокаїн, Ca²⁺, антибіотики) через шкіру та слизові за допомогою
+        постійного струму: іони препарату «вганяються» полем у тканини — без голок.</p></div>
+        <span class="med-tag">фізіотерапія</span></article>
+      <article class="med-row reveal" style="--d:.08s"><span class="med-n">02</span>
+        <div><h3>Гальванізація</h3>
+        <p>Лікувальна дія слабкого постійного струму (20–50 мА) на організм: поліпшення
+        кровообігу, обміну речовин, знеболювальний ефект.</p></div>
+        <span class="med-tag">фізіотерапія</span></article>
+      <article class="med-row reveal" style="--d:.16s"><span class="med-n">03</span>
+        <div><h3>Електролітний баланс і ЕКГ</h3>
+        <p>Нервові імпульси та скорочення серця — це іонні струми Na⁺/K⁺/Ca²⁺ крізь мембрани
+        клітин. ЕКГ й ЕЕГ реєструють саме цю електричну активність електролітів тіла.</p></div>
+        <span class="med-tag">діагностика</span></article>
+      <article class="med-row reveal" style="--d:.24s"><span class="med-n">04</span>
+        <div><h3>Гемодіаліз — «штучна нирка»</h3>
+        <p>Апарат відновлює електролітний склад крові пацієнта, коли нирки не справляються:
+        контроль концентрацій K⁺, Na⁺, Ca²⁺ — чиста фізика розчинів.</p></div>
+        <span class="med-tag">реанімація</span></article>
+      <article class="med-row reveal" style="--d:.32s"><span class="med-n">05</span>
+        <div><h3>Дезінфекція та інструменти</h3>
+        <p>Електролізом добувають антисептики (гіпохлорит, пероксид водню), а гальванічні
+        покриття сріблом і нікелем захищають хірургічні інструменти від корозії.</p></div>
+        <span class="med-tag">гігієна</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 06 ТЕРМІНИ ======================= -->
+<section class="sec alt" id="s6">
+  <span class="wm">k = M/nF</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <div>
+        <p class="sec-kicker">Словник теми</p>
+        <h2>Ключові терміни — натисніть, щоб перевернути</h2>
+      </div>
+    </div>
+    <div class="tgrid">
+      <button class="tcard reveal"><span class="tin">
+        <span class="tface tfront"><b>Електроліт</b><span>перевернути ↻</span></span>
+        <span class="tface tback">Речовина, розчин або розплав якої проводить струм завдяки дисоціації на іони: солі, кислоти, луги.</span></span></button>
+      <button class="tcard reveal" style="--d:.06s"><span class="tin">
+        <span class="tface tfront"><b>Дисоціація</b><span>перевернути ↻</span></span>
+        <span class="tface tback">Розпад електроліту на катіони й аніони в розчині або розплаві. Ступінь дисоціації — α.</span></span></button>
+      <button class="tcard reveal" style="--d:.12s"><span class="tin">
+        <span class="tface tfront"><b>Електроліз</b><span>перевернути ↻</span></span>
+        <span class="tface tback">Проходження струму через електроліт із виділенням речовини на електродах; окисно-відновний процес.</span></span></button>
+      <button class="tcard reveal" style="--d:.18s"><span class="tin">
+        <span class="tface tfront"><b>Катод (−)</b><span>перевернути ↻</span></span>
+        <span class="tface tback">Електрод, з'єднаний з «мінусом» джерела. На ньому відбувається відновлення катіонів.</span></span></button>
+      <button class="tcard reveal"><span class="tin">
+        <span class="tface tfront"><b>Анод (+)</b><span>перевернути ↻</span></span>
+        <span class="tface tback">Електрод, з'єднаний з «плюсом». На ньому відбувається окиснення аніонів (або води).</span></span></button>
+      <button class="tcard reveal" style="--d:.06s"><span class="tin">
+        <span class="tface tfront"><b>Електрохімічний еквівалент k</b><span>перевернути ↻</span></span>
+        <span class="tface tback">Маса речовини, що виділяється при проходженні заряду 1 Кл: k = M/(nF). Для міді k ≈ 0,329 мг/Кл.</span></span></button>
+      <button class="tcard reveal" style="--d:.12s"><span class="tin">
+        <span class="tface tfront"><b>Стала Фарадея F</b><span>перевернути ↻</span></span>
+        <span class="tface tback">Заряд одного моля електронів: F = e·N<sub>A</sub> ≈ 96 485 Кл/моль ≈ 96 500 Кл/моль.</span></span></button>
+      <button class="tcard reveal" style="--d:.18s"><span class="tin">
+        <span class="tface tfront"><b>Напівреакція</b><span>перевернути ↻</span></span>
+        <span class="tface tback">Рівняння процесу на одному електроді, напр. Cu²⁺ + 2e⁻ → Cu (катод), 2Cl⁻ − 2e⁻ → Cl₂ (анод).</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 07 ТЕСТ ======================= -->
+<section class="sec light" id="s7">
+  <span class="wm">m = kIt</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">07</span>
+      <div>
+        <p class="sec-kicker">Перевірте себе</p>
+        <h2>Самоперевірка: 8 питань</h2>
+      </div>
+    </div>
+    <div class="q-card reveal" id="quizBox" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b class="foot-logo">⚡ Фізика · Медичний коледж</b>
+      <p>Інтерактивний навчальний матеріал для студентів 1 курсу.
+      Тема: «Електричний струм у розчинах і розплавах електролітів. Електроліз та його закони».</p>
+      <p class="yr">2026</p>
+    </div>
+    <div class="foot-t">
+      Підготував викладач фізики і астрономії
+      <strong>Анікушин Роман Сергійович</strong>
+    </div>
+    <div>
+      <p>Порада: пройдіть розділи послідовно, поекспериментуйте з установкою
+      та лабораторією Фарадея, а наприкінці складіть тест. Успіхів!</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t*t*(3-2*t);
+const uk=(x,d=0)=>x.toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+function sci(x){if(!isFinite(x)||x<=0)return'0';const e=Math.floor(Math.log10(x));
+  const m=x/Math.pow(10,e);return m.toFixed(2).replace('.',',')+'·10'+String(e).split('').map(c=>SUP[c]).join('');}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= ambient bubbles ================= */
+(function(){const amb=$('amb');
+  for(let k=0;k<16;k++){const s=document.createElement('i');const sz=rnd(7,26);
+    s.style.cssText=`left:${rnd(0,100)}%;width:${sz}px;height:${sz}px;opacity:${rnd(.12,.4)};
+      animation-duration:${rnd(16,36)}s;animation-delay:-${rnd(0,30)}s`;amb.appendChild(s);}})();
+
+/* ================= progress + nav ================= */
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  $('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+const navLinks=[...document.querySelectorAll('#nav a')];
+const secObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){
+    navLinks.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>secObs.observe(s));
+const revObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+/* ================= HERO: electrolysis cell ================= */
+(function(){
+  const cv=$('cellCv'),ctx=cv.getContext('2d'),wrap=cv.parentElement;
+  let W=0,H=0,dpr=1,running=true,tNow=0;
+  const st={U:6,R:3,deposit:0,mass:0,simT:0};
+  const I=()=>st.U/st.R;
+  const g={};let ions=[],bubbles=[];
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function layout(){
+    dpr=Math.min(devicePixelRatio||1,2);W=wrap.clientWidth;H=cv.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    g.bx0=W*.14;g.bx1=W*.86;g.by0=H*.30;g.by1=H*.95;g.liq=H*.38;
+    g.cx=W*.32;g.ax=W*.68;g.ew=13;g.etop=H*.20;g.ebot=H*.87;
+    g.bat={x:W/2,y:H*.105,w:Math.min(150,W*.36),h:40};
+  }
+  function mkIon(t){return{t,x:rnd(g.bx0+26,g.bx1-26),y:rnd(g.liq+18,g.ebot-10),
+    ph:rnd(0,6.28),sp:rnd(.6,1.3)};}
+  function seed(){ions=[];bubbles=[];st.deposit=0;st.mass=0;st.simT=0;
+    for(let i=0;i<13;i++)ions.push(mkIon('cu'));
+    for(let i=0;i<8;i++)ions.push(mkIon('so4'));}
+  function step(dt){
+    const i=I();st.simT+=dt*30;
+    st.mass=63.5*i*st.simT/(2*96485);
+    st.deposit=Math.min(9,st.mass*55);
+    const drift=i*26*(RM?.3:1);
+    for(const o of ions){
+      o.y+=Math.sin(tNow*2+o.ph)*11*dt;
+      o.x+=(Math.random()-.5)*(i>0?26:52)*dt;
+      if(o.t==='cu'){o.x-=drift*o.sp*dt;
+        if(o.x<g.cx+g.ew/2+st.deposit+12)Object.assign(o,mkIon('cu'),{x:g.bx1-rnd(24,70)});}
+      else{o.x+=drift*o.sp*dt;
+        if(o.x>g.ax-g.ew/2-12)Object.assign(o,mkIon('so4'),{x:g.bx0+rnd(24,70)});}
+      o.y=Math.max(g.liq+14,Math.min(g.ebot-8,o.y));
+    }
+    if(i>0&&Math.random()<dt*i*2.2)
+      bubbles.push({x:g.ax-g.ew/2-rnd(2,10),y:g.ebot-rnd(4,44),r:rnd(1.6,4)});
+    for(let k=bubbles.length-1;k>=0;k--){const b=bubbles[k];
+      b.y-=(26+i*14)*dt;b.x+=Math.sin(b.y*.1)*.3;if(b.y<g.liq+6)bubbles.splice(k,1);}
+  }
+  function wire(x1,y1,x2,y2){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1,y2-14);
+    ctx.lineTo(x2,y2-14);ctx.lineTo(x2,y2);ctx.stroke();}
+  function draw(){
+    ctx.clearRect(0,0,W,H);const i=I();
+    /* wires */
+    const bLx=g.bat.x-g.bat.w/2+16,bRx=g.bat.x+g.bat.w/2-16,bY=g.bat.y+g.bat.h/2;
+    ctx.lineWidth=2.5;ctx.strokeStyle='#8fb0ba';ctx.setLineDash([7,6]);
+    ctx.lineDashOffset=i>0?-tNow*70*Math.min(1,i/3):0;
+    wire(bLx,bY,g.cx,g.etop);wire(bRx,bY,g.ax,g.etop);ctx.setLineDash([]);
+    /* battery */
+    ctx.fillStyle='#0e3641';ctx.strokeStyle='rgba(87,199,221,.5)';ctx.lineWidth=1.5;
+    rr(g.bat.x-g.bat.w/2,g.bat.y-g.bat.h/2,g.bat.w,g.bat.h,10);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#6fe0b2';rr(bLx-9,bY-4,18,8,3);ctx.fill();
+    ctx.fillStyle='#ff9d7a';rr(bRx-9,bY-4,18,8,3);ctx.fill();
+    ctx.textAlign='center';ctx.font='800 13px "Golos Text"';
+    ctx.fillStyle='#bffbe2';ctx.fillText('−',bLx,g.bat.y+4);
+    ctx.fillStyle='#ffd9c7';ctx.fillText('+',bRx,g.bat.y+4);
+    ctx.fillStyle='#ffd98a';ctx.font='600 12px "Unbounded"';
+    ctx.fillText(st.U.toFixed(1).replace('.',',')+' В',g.bat.x,g.bat.y+4);
+    /* beaker */
+    ctx.strokeStyle='rgba(190,235,245,.75)';ctx.lineWidth=3;ctx.beginPath();
+    ctx.moveTo(g.bx0,g.by0);ctx.lineTo(g.bx0,g.by1-16);
+    ctx.quadraticCurveTo(g.bx0,g.by1,g.bx0+16,g.by1);ctx.lineTo(g.bx1-16,g.by1);
+    ctx.quadraticCurveTo(g.bx1,g.by1,g.bx1,g.by1-16);ctx.lineTo(g.bx1,g.by0);ctx.stroke();
+    /* liquid */
+    const lg=ctx.createLinearGradient(0,g.liq,0,g.by1);
+    lg.addColorStop(0,'#2389ad');lg.addColorStop(1,'#0f4866');
+    ctx.beginPath();ctx.moveTo(g.bx0+3,g.liq);
+    for(let x=g.bx0+3;x<=g.bx1-3;x+=8)ctx.lineTo(x,g.liq+Math.sin(tNow*1.6+x*.05)*1.8);
+    ctx.lineTo(g.bx1-3,g.by1-16);ctx.quadraticCurveTo(g.bx1-3,g.by1-3,g.bx1-16,g.by1-3);
+    ctx.lineTo(g.bx0+16,g.by1-3);ctx.quadraticCurveTo(g.bx0+3,g.by1-3,g.bx0+3,g.by1-16);
+    ctx.closePath();ctx.fillStyle=lg;ctx.fill();
+    /* electrodes */
+    ctx.fillStyle='#4c5c63';
+    ctx.fillRect(g.cx-g.ew/2,g.etop,g.ew,g.ebot-g.etop);
+    ctx.fillRect(g.ax-g.ew/2,g.etop,g.ew,g.ebot-g.etop);
+    ctx.fillStyle='#77909a';
+    ctx.fillRect(g.cx-g.ew/2-3,g.etop-6,g.ew+6,8);
+    ctx.fillRect(g.ax-g.ew/2-3,g.etop-6,g.ew+6,8);
+    /* copper deposit */
+    if(st.deposit>.3){const dg=ctx.createLinearGradient(g.cx+g.ew/2,0,g.cx+g.ew/2+st.deposit,0);
+      dg.addColorStop(0,'#e8a76b');dg.addColorStop(1,'#9c5a26');ctx.fillStyle=dg;
+      ctx.fillRect(g.cx+g.ew/2,g.liq+4,st.deposit,g.ebot-g.liq-4);}
+    /* bubbles */
+    for(const b of bubbles){ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.29);
+      ctx.fillStyle='rgba(235,250,255,.22)';ctx.fill();
+      ctx.strokeStyle='rgba(235,250,255,.8)';ctx.lineWidth=1;ctx.stroke();}
+    /* ions */
+    ctx.textAlign='center';
+    for(const o of ions){
+      if(o.t==='cu'){ctx.beginPath();ctx.arc(o.x,o.y,10,0,6.29);
+        ctx.fillStyle='#6fd3e8';ctx.fill();ctx.strokeStyle='#1c6f8a';ctx.lineWidth=1.5;ctx.stroke();
+        ctx.fillStyle='#062a38';ctx.font='700 8px "Golos Text"';ctx.fillText('Cu²⁺',o.x,o.y+3);}
+      else{ctx.beginPath();ctx.arc(o.x,o.y,11,0,6.29);
+        ctx.fillStyle='#ffd98a';ctx.fill();ctx.strokeStyle='#a97e2c';ctx.lineWidth=1.5;ctx.stroke();
+        ctx.fillStyle='#4a3208';ctx.font='700 7.5px "Golos Text"';ctx.fillText('SO₄²⁻',o.x,o.y+3);}
+    }
+    /* labels */
+    ctx.font='700 12px "Golos Text"';
+    ctx.fillStyle='#7fe7c0';ctx.textAlign='right';ctx.fillText('Катод (−)',g.cx-14,g.by0+20);
+    ctx.fillStyle='#ff9d7a';ctx.textAlign='left';ctx.fillText('Анод (+)',g.ax+14,g.by0+20);
+    ctx.font='600 10px "Golos Text"';ctx.fillStyle='rgba(220,245,250,.85)';
+    ctx.fillText('O₂↑',g.ax-34,g.liq+18);
+    if(st.deposit>1){ctx.fillStyle='#f0b57f';ctx.fillText('Cu',g.cx+g.ew/2+st.deposit+6,g.liq+18);}
+    if(i===0){ctx.textAlign='center';ctx.fillStyle='rgba(215,240,245,.6)';
+      ctx.font='500 12px "Golos Text"';
+      ctx.fillText('Струму немає — іони рухаються лише хаотично',W/2,(g.liq+g.ebot)/2);}
+    /* readouts */
+    $('roU').textContent=st.U.toFixed(1).replace('.',',');
+    $('roI').textContent=i.toFixed(2).replace('.',',');
+    $('roM').textContent=st.mass<1?Math.round(st.mass*1000)+' мг':st.mass.toFixed(2).replace('.',',')+' г';
+  }
+  let last=performance.now();
+  function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tNow=now/1000;
+    if(running)step(dt);draw();requestAnimationFrame(frame);}
+  $('uSlider').addEventListener('input',e=>{st.U=+e.target.value;
+    $('uOut').textContent=st.U.toFixed(1).replace('.',',')+' В';});
+  $('btnPause').addEventListener('click',e=>{running=!running;
+    e.target.textContent=running?'⏸ Пауза':'▶ Пуск';});
+  $('btnReset').addEventListener('click',seed);
+  addEventListener('resize',()=>{layout();ions.forEach(o=>{
+    o.x=Math.max(g.bx0+20,Math.min(g.bx1-20,o.x));
+    o.y=Math.max(g.liq+14,Math.min(g.ebot-8,o.y));});});
+  layout();seed();requestAnimationFrame(frame);
+})();
+
+/* ================= dissociation demo ================= */
+(function(){
+  const cv=$('dissCv'),ctx=cv.getContext('2d'),wrap=cv.parentElement;
+  let W=0,H=320,dpr=1,mode='crystal',t=0;
+  const ions=[],waters=[];
+  function layout(){dpr=Math.min(devicePixelRatio||1,2);W=wrap.clientWidth;H=320;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function seed(){ions.length=0;waters.length=0;
+    const cx=W*.5,baseY=H*.80,s=Math.min(30,W*.05);
+    for(let r=0;r<3;r++)for(let c=0;c<6;c++){
+      const type=((r+c)%2)?'cl':'na';
+      const hx=cx+(c-2.5)*s,hy=baseY+(r-1)*s;
+      ions.push({type,hx,hy,x:hx,y:hy,tx:rnd(26,W-26),ty:rnd(26,H*.52),p:0,ph:rnd(0,6.28)});}
+    for(let k=0;k<9;k++)waters.push({x:rnd(22,W-22),y:rnd(22,H*.6),a:rnd(0,6.28),s:rnd(.7,1.2)});}
+  function step(dt){t+=dt;
+    for(const o of ions){
+      if(mode==='dissolving'&&o.p<1)o.p=Math.min(1,o.p+dt*.8);
+      if(mode==='crystallizing'&&o.p>0)o.p=Math.max(0,o.p-dt*1.1);
+      const e=ease(o.p);
+      o.x=lerp(o.hx,o.tx,e)+Math.sin(t*1.7+o.ph)*7*e;
+      o.y=lerp(o.hy,o.ty,e)+Math.cos(t*1.4+o.ph)*6*e;}}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#d8edf1');bg.addColorStop(1,'#a5d2dc');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center';
+    for(const w of waters){ctx.save();ctx.translate(w.x,w.y);ctx.rotate(w.a+Math.sin(t*.6+w.x)*.25);
+      ctx.globalAlpha=.5;ctx.fillStyle='#5aa7c7';
+      ctx.beginPath();ctx.arc(0,0,5*w.s,0,6.29);ctx.fill();
+      ctx.fillStyle='#8fd0e8';
+      ctx.beginPath();ctx.arc(-6*w.s,-4*w.s,3*w.s,0,6.29);ctx.fill();
+      ctx.beginPath();ctx.arc(6*w.s,-4*w.s,3*w.s,0,6.29);ctx.fill();
+      ctx.restore();ctx.globalAlpha=1;}
+    for(const o of ions){
+      if(o.p>.05){ctx.setLineDash([3,4]);ctx.strokeStyle=`rgba(20,90,110,${.4*o.p})`;
+        ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(o.x,o.y,o.type==='na'?17:19,0,6.29);ctx.stroke();
+        ctx.setLineDash([]);}
+      if(o.type==='na'){ctx.beginPath();ctx.arc(o.x,o.y,11,0,6.29);
+        ctx.fillStyle='#f4a94f';ctx.fill();ctx.strokeStyle='#8a5516';ctx.lineWidth=2;ctx.stroke();
+        ctx.fillStyle='#3c2106';ctx.font='800 8.5px "Golos Text"';ctx.fillText('Na⁺',o.x,o.y+3);}
+      else{ctx.beginPath();ctx.arc(o.x,o.y,13,0,6.29);
+        ctx.fillStyle='#5fc79b';ctx.fill();ctx.strokeStyle='#1f6b47';ctx.lineWidth=2;ctx.stroke();
+        ctx.fillStyle='#0a3a24';ctx.font='800 9px "Golos Text"';ctx.fillText('Cl⁻',o.x,o.y+3);}}
+    const avg=ions.reduce((s,o)=>s+o.p,0)/ions.length;
+    const cap=$('dissCap');
+    if(mode==='dissolving'&&avg>.97)cap.textContent='Іони гідратовані й вільно дрейфують — розчин став електролітом і проводить струм. Увімкніть електроди!';
+    else if(mode==='crystallizing'&&avg<.03)cap.textContent='У кристалі іони Na⁺ і Cl⁻ закріплені в ґратці — впорядковано, без вільного руху. Така сіль струм не проводить.';
+    else if(mode==='dissolving')cap.textContent='Полярні молекули води відривають іони від поверхні кристала…';
+    else cap.textContent='Вода випаровується — іони знову шикуються в кристалічну ґратку…';}
+  let last=performance.now();
+  function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+    step(dt);draw();requestAnimationFrame(frame);}
+  $('btnDissolve').addEventListener('click',()=>{mode='dissolving';
+    $('btnDissolve').disabled=true;$('btnCrystal').disabled=false;});
+  $('btnCrystal').addEventListener('click',()=>{mode='crystallizing';
+    $('btnCrystal').disabled=true;$('btnDissolve').disabled=false;});
+  addEventListener('resize',()=>{layout();seed();});
+  layout();seed();requestAnimationFrame(frame);
+})();
+
+/* ================= electrolysis selector ================= */
+(function(){
+  const EL={
+    cuso4:{liq:'linear-gradient(180deg,#2e93b8,#134f6b)',hot:false,
+      cat:{prod:'Мідь Cu',eq:'Cu²⁺ + 2e⁻ → Cu',desc:'Катіони міді відновлюються й осідають на катоді шаром чистої міді.',
+        plate:true,plateCol:'linear-gradient(90deg,#9c5a26,#e8a76b)',tag:'Cu — осадження'},
+      an:{prod:'Кисень O₂',eq:'2H₂O − 4e⁻ → O₂↑ + 4H⁺',desc:'Графіт — інертний, тому окиснюється вода: на аноді бульбашки кисню.',
+        bub:'#f2fbff',tag:'O₂ — газ'},
+      note:'Розчин блакитний завдяки іонам Cu²⁺. З часом він знебарвлюється — мідь переходить на катод, а у розчині накопичується H₂SO₄.'},
+    nacl:{liq:'linear-gradient(180deg,#9fd4c9,#5fa396)',hot:false,
+      cat:{prod:'Водень H₂',eq:'2H₂O + 2e⁻ → H₂↑ + 2OH⁻',desc:'У водному розчині Na⁺ не відновлюється — замість нього відновлюється вода.',
+        bub:'#ffffff',tag:'H₂ — газ'},
+      an:{prod:'Хлор Cl₂',eq:'2Cl⁻ − 2e⁻ → Cl₂↑',desc:'Аніони Cl⁻ окиснюються легше за воду — виділяється жовто-зелений хлор.',
+        bub:'#cde27a',tag:'Cl₂ — газ'},
+      note:'У розчині накопичується луг NaOH. Саме так промисловість добуває хлор, водень і каустичну соду одночасно.'},
+    naclmelt:{liq:'linear-gradient(180deg,#f6d9a0,#d99a3f)',hot:true,
+      cat:{prod:'Натрій Na',eq:'Na⁺ + e⁻ → Na',desc:'Без води натрій відновлюється й збирається над катодом — сріблястий розплавлений метал.',
+        bub:'#f4f6f7',tag:'Na — метал'},
+      an:{prod:'Хлор Cl₂',eq:'2Cl⁻ − 2e⁻ → Cl₂↑',desc:'На аноді окиснюються хлорид-іони — виділяється хлор.',
+        bub:'#cde27a',tag:'Cl₂ — газ'},
+      note:'Розплав нагріто до ~800 °C. У водному розчині натрій добути неможливо — вода «сильніша». Тому металічний Na отримують лише з розплаву.'},
+    h2so4:{liq:'linear-gradient(180deg,#cfe6ec,#93bfcc)',hot:false,
+      cat:{prod:'Водень H₂',eq:'2H⁺ + 2e⁻ → H₂↑',desc:'Катіони водню відновлюються на катоді — бульбашок удвічі більше, ніж на аноді.',
+        bub:'#ffffff',tag:'H₂ — газ'},
+      an:{prod:'Кисень O₂',eq:'2H₂O − 4e⁻ → O₂↑ + 4H⁺',desc:'Окиснюється вода. Сумарно розкладається лише вода: 2H₂O → 2H₂ + O₂.',
+        bub:'#f2fbff',tag:'O₂ — газ'},
+      note:'H₂SO₄ тут лише «провідник»: обʼєм газів H₂ : O₂ = 2 : 1. Класичний дослід з електролізером Гофмана.'},
+    agno3:{liq:'linear-gradient(180deg,#e2ebef,#b3c9d1)',hot:false,
+      cat:{prod:'Срібло Ag',eq:'Ag⁺ + e⁻ → Ag',desc:'Іони срібла відновлюються, вкриваючи катод дзеркальним шаром — так сріблять медичні інструменти.',
+        plate:true,plateCol:'linear-gradient(90deg,#9fb0ba,#eef3f6)',tag:'Ag — покриття'},
+      an:{prod:'Кисень O₂',eq:'2H₂O − 4e⁻ → O₂↑ + 4H⁺',desc:'Нітрат-іон NO₃⁻ не окиснюється — замість нього окиснюється вода.',
+        bub:'#f2fbff',tag:'O₂ — газ'},
+      note:'Якісне «срібне дзеркало» на катоді — приклад гальваностегії: електролітичного покриття металів.'}
+  };
+  function apply(key){
+    const d=EL[key];
+    $('mLiq').style.background=d.liq;
+    $('mcell').classList.toggle('hot',d.hot);
+    const mc=$('mCat'),ma=$('mAn');
+    mc.classList.toggle('plating',!!d.cat.plate);
+    ma.classList.toggle('plating',!!d.an.plate);
+    if(d.cat.plate)mc.style.setProperty('--plateCol',d.cat.plateCol);
+    if(d.an.plate)ma.style.setProperty('--plateCol',d.an.plateCol);
+    mc.style.setProperty('--bc',d.cat.bub||'#fff');
+    ma.style.setProperty('--bc',d.an.bub||'#fff');
+    $('mpCat').textContent=d.cat.tag;$('mpAn').textContent=d.an.tag;
+    $('hcProd').textContent=d.cat.prod;$('hcEq').textContent=d.cat.eq;$('hcDesc').textContent=d.cat.desc;
+    $('haProd').textContent=d.an.prod;$('haEq').textContent=d.an.eq;$('haDesc').textContent=d.an.desc;
+    $('elNote').textContent=d.note;
+    document.querySelectorAll('#substRow .chip').forEach(c=>c.classList.toggle('on',c.dataset.el===key));
+  }
+  document.querySelectorAll('#substRow .chip').forEach(c=>
+    c.addEventListener('click',()=>apply(c.dataset.el)));
+  apply('cuso4');
+})();
+
+/* ================= Faraday lab ================= */
+(function(){
+  const F=96485,NA=6.022e23;
+  const MET={
+    cu:{name:'міді',M:63.5,n:2},ag:{name:'срібла',M:107.9,n:1},zn:{name:'цинку',M:65.4,n:2},
+    ni:{name:'нікелю',M:58.7,n:2},al:{name:'алюмінію',M:27,n:3},na:{name:'натрію',M:23,n:1}};
+  let cur='cu';
+  const iR=$('iLab'),tR=$('tLab');
+  function upd(){
+    const s=MET[cur],I=+iR.value,tmin=+tR.value,t=tmin*60,Q=I*t;
+    const m=s.M*I*t/(s.n*F);
+    const kmg=s.M/(s.n*F)*1000;
+    const N=m/s.M*NA;
+    $('iLabOut').textContent=I.toFixed(1).replace('.',',')+' А';
+    $('tLabOut').textContent=tmin+' хв';
+    const mStr=m>=1?m.toFixed(3).replace('.',',')+' г':(m*1000).toFixed(1).replace('.',',')+' мг';
+    $('massOut').textContent=mStr;
+    $('massSub').textContent=s.name+' виділиться за цих умов';
+    $('resQ').textContent=uk(Q)+' Кл';
+    $('resK').textContent=kmg.toFixed(3).replace('.',',')+' мг/Кл';
+    $('resM').textContent=mStr;
+    $('resN').textContent=sci(N)+' атомів';
+    const mMax=s.M*10*7200/(s.n*F),p=Math.min(100,m/mMax*100);
+    $('depFill').style.width=p+'%';
+    $('depPct').textContent=Math.round(p)+' % максимуму';
+  }
+  iR.addEventListener('input',upd);tR.addEventListener('input',upd);
+  document.querySelectorAll('#metalRow .chip').forEach(c=>c.addEventListener('click',()=>{
+    cur=c.dataset.m;
+    document.querySelectorAll('#metalRow .chip').forEach(x=>x.classList.toggle('on',x===c));
+    upd();}));
+  upd();
+})();
+
+/* ================= terms flip ================= */
+document.querySelectorAll('.tcard').forEach(c=>
+  c.addEventListener('click',()=>c.classList.toggle('flipped')));
+
+/* ================= quiz ================= */
+(function(){
+  const QUIZ=[
+    {q:'Які речовини називають електролітами?',
+     o:['Речовини, розчини та розплави яких проводять електричний струм','Усі рідини без винятку','Тільки розплавлені метали','Речовини, що не дисоціюють на іони'],a:0,
+     w:'Електроліти — солі, кислоти, луги: у розчині чи розплаві вони дисоціюють на вільні іони.'},
+    {q:'Що є носіями заряду в електролітах?',
+     o:['Електрони','Іони — катіони та аніони','Протони','Молекули води'],a:1,
+     w:'На відміну від металів, струм в електроліті — це зустрічний дрейф іонів обох знаків.'},
+    {q:'Електроліз — це…',
+     o:['Хаотичний рух молекул','Проходження струму через електроліт із виділенням речовини на електродах','Нагрівання провідника струмом','Випаровування рідини під дією поля'],a:1,
+     w:'Електроліз — окисно-відновний процес: на катоді відновлення, на аноді окиснення.'},
+    {q:'Який вираз відповідає першому закону Фарадея?',
+     o:['m = k · I · t','m = k · I / t','m = I · t / k','m = k · t² / I'],a:0,
+     w:'Маса виділеної речовини пропорційна заряду: m = kIt = kQ.'},
+    {q:'Стала Фарадея F ≈ …',
+     o:['9 650 Кл/моль','96 500 Кл/моль','6,24·10¹⁸ Кл/моль','1,6·10⁻¹⁹ Кл'],a:1,
+     w:'F = e·N_A ≈ 96 485 Кл/моль — це заряд одного моля електронів.'},
+    {q:'На катоді під час електролізу завжди відбувається…',
+     o:['Окиснення','Відновлення','Нейтралізація','Гідроліз'],a:1,
+     w:'Катод приймає електрони — на ньому катіони відновлюються. «Катод — Відновлення» (обидва слова з приголосної).'},
+    {q:'Електроліз розчину CuSO₄ з графітовими електродами. Що виділяється на катоді?',
+     o:['Кисень','Водень','Мідь','Сірка'],a:2,
+     w:'Cu²⁺ + 2e⁻ → Cu — мідь осідає на катоді, а на аноді з води виділяється кисень.'},
+    {q:'Де в медицині використовують дію постійного струму на електроліти?',
+     o:['Електрофорез — введення ліків через шкіру','Рентгенівське дослідження','Ультразвукова діагностика','Вимірювання артеріального тиску'],a:0,
+     w:'В електрофорезі іони препарату вводяться в тканини електричним полем — без голок.'}
+  ];
+  const box=$('quizBox');let qi=0,score=0,answered=false;
+  function render(){
+    answered=false;const q=QUIZ[qi];
+    box.innerHTML=`
+      <div class="q-top"><span>Питання ${qi+1} / ${QUIZ.length}</span><span class="q-score">⭐ ${score}</span></div>
+      <div class="q-bar"><i style="width:${qi/QUIZ.length*100}%"></i></div>
+      <h3 class="q-text">${q.q}</h3>
+      <div class="q-opts">${q.o.map((o,k)=>`<button class="q-opt" data-k="${k}"><b>${'АБВГ'[k]}</b><span>${o}</span></button>`).join('')}</div>
+      <div class="q-why" hidden></div>
+      <div class="q-nav"><button class="btn" id="qNext" hidden>${qi===QUIZ.length-1?'Показати результат →':'Наступне питання →'}</button></div>`;
+    box.querySelectorAll('.q-opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+    $('qNext').addEventListener('click',()=>{qi++;qi<QUIZ.length?render():end();});
+  }
+  function pick(k){
+    if(answered)return;answered=true;const q=QUIZ[qi];
+    box.querySelectorAll('.q-opt').forEach((b,ix)=>{b.disabled=true;
+      if(ix===q.a)b.classList.add('correct');else if(ix===k)b.classList.add('wrong');});
+    if(k===q.a)score++;
+    const why=box.querySelector('.q-why');why.hidden=false;
+    why.innerHTML=(k===q.a?'✅ <b>Правильно!</b> ':'❌ <b>Неправильно.</b> ')+q.w;
+    box.querySelector('.q-score').textContent='⭐ '+score;
+    $('qNext').hidden=false;
+  }
+  function end(){
+    const pct=Math.round(score/QUIZ.length*100);
+    const msg=score===8?'Блискуче! Фізика електролізу вам підкорилася — так тримати, майбутні медики!'
+      :score>=6?'Дуже добре! Одне-два повторення — і буде ідеально.'
+      :score>=4?'Непогано, але радимо перечитати розділи про електродні процеси та закони Фарадея.'
+      :'Варто повторити матеріал сторінки та спробувати ще раз. У вас обовʼязково вийде!';
+    box.innerHTML=`<div class="q-end">
+      <div class="q-ring" style="--p:${pct}"><span>${score}/${QUIZ.length}</span></div>
+      <h3>${msg}</h3><button class="btn" id="qRe">↺ Пройти ще раз</button></div>`;
+    $('qRe').addEventListener('click',()=>{qi=0;score=0;render();});
+  }
+  render();
+})();
+</script>
+</body>
+</html>
